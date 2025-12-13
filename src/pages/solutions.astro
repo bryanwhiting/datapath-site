@@ -1,0 +1,349 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CertificationLogos from '../components/CertificationLogos.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+
+const valuePromises = [
+  {
+    title: 'Visibility',
+    description: 'Gain real-time insight into threats, training gaps, compliance posture, and endpoint risk, all in one dashboard.',
+  },
+  {
+    title: 'Speed',
+    description: 'Stop threats in minutes, not hours, with AI + human response, and accelerate projects with shared execution.',
+  },
+  {
+    title: 'Specialization',
+    description: 'Leverage engineers who understand healthcare, K–12, and financial ops — no onboarding curve, no generic support.',
+  },
+  {
+    title: 'Accountability',
+    description: 'Work with a MSP that co-owns outcomes, with SLAs that hold us accountable to your success.',
+  },
+  {
+    title: 'Scale',
+    description: 'Drive secure growth across every stage of your business, from onboarding to audits to M&A.',
+  },
+];
+
+const continuousProtectionServices = [
+  {
+    title: 'Network Security',
+    description: 'Secured, certified, and continuously optimized networks. Our systems monitor network traffic, detect anomalies, and isolate threats automatically while maintaining compliance.',
+    features: ['Firewall configuration and tuning', 'Intrusion prevention and containment', 'Network segmentation and hardening'],
+  },
+  {
+    title: 'Threat Intelligence',
+    description: 'Global insight, local protection. We aggregate global threat data and apply AI pattern recognition to predict and neutralize attacks.',
+    features: ['Continuous vulnerability scanning', 'Behavioral anomaly detection', 'Predictive threat modeling'],
+  },
+  {
+    title: 'Firewall & Endpoint Protection',
+    description: "Comprehensive protection across all endpoints and traffic layers. Datapath's intelligent defense engine continuously refines policies to block malware, ransomware, and unauthorized access.",
+    features: ['Adaptive endpoint protection', 'Patch management', 'Device isolation protocols'],
+  },
+];
+
+const operationalStabilityServices = [
+  {
+    title: 'Threat & Incident Response',
+    description: 'Rapid response with precision and proof. Automated triage and containment minimize disruption while AI analytics generate verifiable documentation.',
+    features: ['Rapid-response protocols', 'Incident containment and isolation', 'Forensic documentation'],
+  },
+  {
+    title: 'Security Remediation',
+    description: 'Fix vulnerabilities and learn from every incident. Machine learning prioritizes risk, automates patching, and confirms successful deployment.',
+    features: ['Vulnerability scanning and validation', 'Configuration baselines', 'Remediation verification'],
+  },
+  {
+    title: 'Data Backup & Recovery',
+    description: 'Smart, secure, and verifiable restoration. AI validation ensures every backup is reliable and recoveries are seamless.',
+    features: ['Backup scheduling and testing', 'Offsite replication', 'Recovery verification'],
+  },
+];
+
+const strategicAccountabilityServices = [
+  {
+    title: 'Security Intelligence Dashboard',
+    description: 'All your systems, one intelligent view. Unified dashboards deliver real-time insight into security, compliance, and performance.',
+    features: ['Unified AI-driven reporting', 'Risk and compliance visualization', 'Executive-ready analytics'],
+  },
+  {
+    title: 'Managed Services',
+    description: 'Always-on partnership that scales with you. Continuous monitoring and co-management align operations with your goals.',
+    features: ['24/7 monitoring and optimization', 'SLA tracking and reporting', 'Predictive maintenance'],
+  },
+  {
+    title: 'Consulting',
+    description: 'Strategic guidance for modernization and responsible AI adoption. Our consultants bridge regulatory fluency with technology foresight.',
+    features: ['Policy documentation and audit readiness', 'Infrastructure modernization planning', 'AI readiness assessments'],
+  },
+];
+
+const trustIndicators = [
+  { title: 'SOC 2 Type 2 Certified', description: 'Independent audits, zero exceptions — year after year.' },
+  { title: 'HIPAA Attested', description: 'Verified controls for healthcare and PHI environments.' },
+  { title: '8K+ endpoints recovered', description: 'Real-world breach response at enterprise scale.' },
+  { title: 'Vertical-trained engineers', description: 'Direct K–12, healthcare, FinServe, and PE experience on staff.' },
+];
+
+const approachItems = [
+  { title: 'Continuous protection', active: true },
+  { title: 'Operational stability', active: false },
+  { title: 'Strategic accountability', active: false },
+];
+---
+
+<Layout title="Solutions">
+  <!-- Hero Section -->
+  <section class="relative min-h-[80vh] bg-white overflow-hidden">
+    <div class="absolute right-0 top-0 w-1/2 h-full bg-neutral-100">
+      <div class="w-full h-full bg-gradient-to-br from-neutral-200 to-neutral-300"></div>
+    </div>
+
+    <Navigation variant="dark" />
+
+    <div class="relative container-custom pt-32 pb-20 min-h-[80vh] flex items-center">
+      <div class="max-w-xl">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-2.5 h-2.5 rounded-full bg-neutral-900"></div>
+          <span class="text-lg font-medium text-neutral-600">Solutions</span>
+        </div>
+
+        <h1 class="text-display-sm md:text-display-md lg:text-display-lg text-neutral-900 mb-8 leading-tight">
+          Most MSPs stop at alerts. Datapath co-owns outcomes.
+        </h1>
+
+        <p class="text-lg text-neutral-600 mb-8 leading-relaxed">
+          Delivering 24/7 threat detection, scalable compliance automation, and a strategic partnership with internal IT — beyond traditional support.
+        </p>
+
+        <Button href="/contact" variant="outline" size="lg" icon>
+          Schedule a demo
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach Section -->
+  <section class="section-padding bg-white">
+    <div class="container-custom">
+      <div class="border-t border-neutral-200 pt-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div>
+            <SectionHeader
+              label="Our approach"
+              title="Support from all corners."
+              description="At Datapath, we help businesses scale securely, providing full-spectrum support that puts you in control and ahead of challenges."
+            />
+          </div>
+
+          <div class="space-y-4">
+            {approachItems.map((item, index) => (
+              <div class={`border-t border-neutral-200 py-6 flex justify-between items-center ${item.active ? 'bg-neutral-50 -mx-4 px-4 rounded-lg' : ''}`}>
+                <span class="text-xl font-medium text-neutral-900">{item.title}</span>
+                {item.active && (
+                  <svg class="w-6 h-6 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Promise Section -->
+  <section class="section-padding bg-white">
+    <div class="container-custom">
+      <div class="border-t border-neutral-200 pt-12">
+        <SectionHeader
+          label="Our value promise"
+          title="Transforming your IT from reactive to proactive."
+          description="With always-on protection, compliance-first architecture, and true strategic accountability, we don't just fix IT — we transform it."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+          {valuePromises.map((promise) => (
+            <div class="bg-neutral-50 rounded-lg p-8">
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">{promise.title}</h3>
+              <p class="text-neutral-600 leading-relaxed">{promise.description}</p>
+            </div>
+          ))}
+          <div class="bg-neutral-50 rounded-lg p-8 flex flex-col justify-between">
+            <h3 class="text-xl font-semibold text-neutral-900 mb-4">
+              Simplify IT, get in touch today
+            </h3>
+            <Button href="/contact" variant="outline" icon class="mt-4">
+              Schedule a demo
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Logos -->
+  <PartnerLogos />
+
+  <!-- Continuous Protection Services -->
+  <section class="section-padding bg-white">
+    <div class="container-custom">
+      <div class="border-t border-neutral-200 pt-12">
+        <div class="flex flex-col lg:flex-row justify-between items-start gap-8 mb-12">
+          <SectionHeader
+            label="Our services"
+            title="Continuous protection."
+            description="AI-driven detection and defense that predict and prevent incidents before they occur. The Datapath AI Suite learns from every alert and adapts in real time to safeguard your infrastructure."
+            class="max-w-2xl"
+          />
+          <Button href="/contact" variant="outline" icon>
+            Book a demo
+          </Button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {continuousProtectionServices.map((service) => (
+            <div class="bg-neutral-50 rounded-lg p-8">
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">{service.title}</h3>
+              <p class="text-neutral-600 leading-relaxed mb-6">{service.description}</p>
+              <ul class="space-y-2">
+                {service.features.map((feature) => (
+                  <li class="text-sm text-neutral-500">{feature}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operational Stability Services -->
+  <section class="section-padding bg-white">
+    <div class="container-custom">
+      <div class="border-t border-neutral-200 pt-12">
+        <div class="flex flex-col lg:flex-row justify-between items-start gap-8 mb-12">
+          <SectionHeader
+            label="Our services"
+            title="Operational stability."
+            description="AI-assisted remediation and recovery that minimize downtime and strengthen resilience after every event."
+            class="max-w-2xl"
+          />
+          <Button href="/contact" variant="outline" icon>
+            Book a demo
+          </Button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {operationalStabilityServices.map((service) => (
+            <div class="bg-neutral-50 rounded-lg p-8">
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">{service.title}</h3>
+              <p class="text-neutral-600 leading-relaxed mb-6">{service.description}</p>
+              <ul class="space-y-2">
+                {service.features.map((feature) => (
+                  <li class="text-sm text-neutral-500">{feature}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategic Accountability Services -->
+  <section class="section-padding bg-white">
+    <div class="container-custom">
+      <div class="border-t border-neutral-200 pt-12">
+        <div class="flex flex-col lg:flex-row justify-between items-start gap-8 mb-12">
+          <SectionHeader
+            label="Our services"
+            title="Strategic accountability."
+            description="Accountability-as-a-Service™ powered by the Datapath AI Suite — turning visibility into strategy and aligning IT performance with compliance and business goals."
+            class="max-w-2xl"
+          />
+          <Button href="/contact" variant="outline" icon>
+            Book a demo
+          </Button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {strategicAccountabilityServices.map((service) => (
+            <div class="bg-neutral-50 rounded-lg p-8">
+              <h3 class="text-xl font-semibold text-neutral-900 mb-4">{service.title}</h3>
+              <p class="text-neutral-600 leading-relaxed mb-6">{service.description}</p>
+              <ul class="space-y-2">
+                {service.features.map((feature) => (
+                  <li class="text-sm text-neutral-500">{feature}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section-padding bg-white">
+    <div class="container-custom">
+      <div class="border-t border-neutral-200 pt-12">
+        <SectionHeader
+          label="Testimonials"
+          title="Chosen by leading organizations."
+          description="Hear from the teams partnering with Datapath to protect, strengthen, and scale their healthcare IT."
+        />
+
+        <div class="mt-12">
+          <TestimonialCard
+            quote="Datapath isn't just our IT provider—they're our safety net. Before we were constantly fighting fires. Now, our systems are stable, compliance is automated, and our staff can focus on patient care instead of troubleshooting tech issues. It's like having an entire IT department that already knows healthcare inside and out."
+            author="Dr. Alicia Romero"
+            role="Medical Director, Horizon Urgent Care"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Indicators Section -->
+  <section class="section-padding bg-white">
+    <div class="container-custom">
+      <div class="border-t border-neutral-200 pt-12">
+        <SectionHeader
+          label="Trusted nationwide"
+          title="Built on proven trust."
+          description="With independently audited systems, real breach response experience, and deep vertical expertise, we're more than a provider — we're a trusted partner when it matters most."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          {trustIndicators.map((indicator) => (
+            <div class="bg-neutral-50 rounded-lg p-6">
+              <h3 class="text-lg font-semibold text-neutral-900 mb-2">{indicator.title}</h3>
+              <p class="text-sm text-neutral-600">{indicator.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <CTA
+    title="Take control of your IT strategy today."
+    description="Schedule a free, no-commitment consultation to see how Datapath can transform your IT from reactive to proactive."
+    buttonText="Book a demo"
+    buttonHref="/contact"
+  />
+
+  <!-- Footer -->
+  <Footer />
+</Layout>

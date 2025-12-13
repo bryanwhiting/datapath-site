@@ -1,0 +1,29 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  description?: string;
+  class?: string;
+  align?: 'left' | 'center';
+  variant?: 'light' | 'dark';
+}
+
+const { label, title, description, class: className = '', align = 'left', variant = 'light' } = Astro.props;
+
+const alignClass = align === 'center' ? 'text-center mx-auto' : '';
+const isDark = variant === 'dark';
+---
+
+<div class={`${alignClass} ${className}`}>
+  {label && (
+    <p class={`mb-8 ${isDark ? 'label-dark' : 'label'}`}>{label}</p>
+  )}
+  <h2 class={`text-[64px] font-medium leading-[1.25] tracking-[-1.92px] mb-6 ${isDark ? 'text-white' : 'text-neutral-900'}`}>
+    {title}
+  </h2>
+  {description && (
+    <p class={`text-2xl leading-[1.5] max-w-[910px] ${isDark ? 'text-white' : 'text-neutral-900'}`}>
+      {description}
+    </p>
+  )}
+</div>

@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+---
+
+<footer class="bg-black">
+  <div class="container-custom py-12">
+    <!-- Top divider -->
+    <div class="border-t border-white/30 pt-20"></div>
+
+    <!-- Main content -->
+    <div class="flex justify-between items-start mb-20">
+      <!-- Left: Logo and Address -->
+      <div class="flex flex-col gap-16">
+        <Logo class="h-[77px] w-auto" variant="icon" color="green" />
+        <div class="text-sm text-white/60 leading-[2]">
+          <p>548 Market St PMB 69696</p>
+          <p>San Francisco, CA 94104-5401</p>
+          <p>800-838-1488</p>
+        </div>
+      </div>
+
+      <!-- Right: Navigation columns -->
+      <div class="flex gap-40">
+        <div class="text-sm text-white leading-[2]">
+          <p class="text-white/60 mb-0">Header</p>
+          <p>Line 1</p>
+          <p>Line 2</p>
+          <p>Line 3</p>
+          <p>Line 4</p>
+          <p>Line 5</p>
+        </div>
+        <div class="text-sm text-white leading-[2]">
+          <p class="text-white/60 mb-0">Header</p>
+          <p>Line 1</p>
+          <p>Line 2</p>
+          <p>Line 3</p>
+          <p>Line 4</p>
+          <p>Line 5</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom section -->
+    <div class="flex justify-between items-center text-sm text-white leading-[2]">
+      <div class="flex items-center gap-24">
+        <p>Copyright © {new Date().getFullYear()} Datapath. All rights reserved.</p>
+        <a href="/privacy" class="hover:text-dp-green transition-colors">Privacy Policy</a>
+      </div>
+      <p>Site by N4</p>
+    </div>
+  </div>
+</footer>

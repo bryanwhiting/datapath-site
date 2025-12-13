@@ -1,0 +1,61 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  buttonText?: string;
+  buttonHref?: string;
+}
+
+const {
+  title,
+  description,
+  buttonText = 'Book a demo',
+  buttonHref = '/contact'
+} = Astro.props;
+---
+
+<section class="relative h-[513px] overflow-hidden">
+  <!-- Background Image with overlays -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
+      alt=""
+      class="w-full h-full object-cover"
+    />
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+    <!-- Gradient from bottom -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+  </div>
+
+  <div class="relative container-custom h-full flex items-center">
+    <div class="w-full">
+      <!-- Divider at top -->
+      <div class="absolute left-8 right-8 bottom-[270px] border-t border-white/30"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+        <!-- Title -->
+        <div>
+          <h2 class="text-[64px] font-medium text-white leading-[1.25] tracking-[-1.92px]">
+            {title}
+          </h2>
+        </div>
+
+        <!-- Description and CTA -->
+        <div class="flex flex-col gap-16">
+          {description && (
+            <p class="text-2xl text-white leading-[1.35] font-medium max-w-md">
+              {description}
+            </p>
+          )}
+
+          <Button href={buttonHref} variant="white" size="lg" iconCircle>
+            {buttonText}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  title?: string;
+  showTitle?: boolean;
+}
+
+const { title = 'Partnering with the best', showTitle = true } = Astro.props;
+
+const partners = [
+  { name: 'Microsoft', logo: 'Microsoft' },
+  { name: 'Cisco', logo: 'Cisco' },
+  { name: 'Dell', logo: 'Dell' },
+  { name: 'HP', logo: 'HP' },
+  { name: 'VMware', logo: 'VMware' },
+  { name: 'Fortinet', logo: 'Fortinet' },
+  { name: 'Huntress', logo: 'Huntress' },
+  { name: 'ConnectWise', logo: 'ConnectWise' },
+];
+---
+
+<section class="bg-white pt-16 pb-6">
+  <div class="container-custom">
+    {showTitle && (
+      <p class="label mb-8">{title}</p>
+    )}
+  </div>
+
+  <div class="relative overflow-hidden opacity-70">
+    <!-- Gradient masks -->
+    <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+
+    <!-- Scrolling logos -->
+    <div class="flex items-center gap-4 logo-scroll">
+      {[...partners, ...partners].map((partner) => (
+        <div class="flex-shrink-0 h-[75px] w-[240px] flex items-center justify-center px-6 py-4 bg-white border border-neutral-200 rounded-lg">
+          <span class="text-lg font-semibold text-neutral-500 whitespace-nowrap">{partner.name}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

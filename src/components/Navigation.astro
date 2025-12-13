@@ -1,0 +1,105 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+
+interface Props {
+  variant?: 'light' | 'dark';
+}
+
+const { variant = 'dark' } = Astro.props;
+
+const isLight = variant === 'light';
+---
+
+<header class="absolute top-3 left-0 right-0 z-50">
+  <nav class="container-custom py-6">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="transition-opacity hover:opacity-80">
+        <Logo class="h-10 w-auto" color="green" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-12">
+        <!-- Solutions dropdown -->
+        <div class="relative group">
+          <button class={`flex items-center gap-1 font-medium text-lg transition-colors py-2 ${isLight ? 'text-white hover:text-neutral-200' : 'text-black hover:text-neutral-600'}`}>
+            Solutions
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- Dropdown menu -->
+          <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <div class="bg-white rounded-xl shadow-strong p-4 min-w-[240px] border border-neutral-100">
+              <a href="/solutions" class="block px-4 py-3 rounded-lg hover:bg-neutral-50 transition-colors">
+                <span class="block font-medium text-neutral-900">All Solutions</span>
+                <span class="block text-sm text-neutral-500 mt-0.5">View our complete offering</span>
+              </a>
+              <a href="/solutions#healthcare" class="block px-4 py-3 rounded-lg hover:bg-neutral-50 transition-colors">
+                <span class="block font-medium text-neutral-900">Healthcare</span>
+                <span class="block text-sm text-neutral-500 mt-0.5">HIPAA-compliant solutions</span>
+              </a>
+              <a href="/solutions#education" class="block px-4 py-3 rounded-lg hover:bg-neutral-50 transition-colors">
+                <span class="block font-medium text-neutral-900">K-12 Education</span>
+                <span class="block text-sm text-neutral-500 mt-0.5">FERPA-ready IT support</span>
+              </a>
+              <a href="/solutions#finance" class="block px-4 py-3 rounded-lg hover:bg-neutral-50 transition-colors">
+                <span class="block font-medium text-neutral-900">Finance</span>
+                <span class="block text-sm text-neutral-500 mt-0.5">SOC 2 compliant services</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog link -->
+        <a href="/blog" class={`font-medium text-lg transition-colors py-2 ${isLight ? 'text-white hover:text-neutral-200' : 'text-black hover:text-neutral-600'}`}>
+          Blog
+        </a>
+
+        <!-- CTA Button -->
+        <Button href="/contact" variant="accent" size="sm">
+          Book a demo
+        </Button>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button
+        class={`md:hidden p-2 -mr-2 ${isLight ? 'text-white' : 'text-black'}`}
+        aria-label="Toggle menu"
+        id="mobile-menu-btn"
+      >
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white shadow-strong border-t border-neutral-100">
+    <div class="container-custom py-6 flex flex-col gap-2">
+      <a href="/solutions" class="font-medium text-neutral-900 hover:text-neutral-600 py-3 px-4 rounded-lg hover:bg-neutral-50 transition-colors">
+        Solutions
+      </a>
+      <a href="/blog" class="font-medium text-neutral-900 hover:text-neutral-600 py-3 px-4 rounded-lg hover:bg-neutral-50 transition-colors">
+        Blog
+      </a>
+      <div class="pt-4 border-t border-neutral-200 mt-2">
+        <Button href="/contact" variant="accent" size="md" class="w-full justify-center">
+          Book a demo
+        </Button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>

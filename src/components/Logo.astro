@@ -1,0 +1,27 @@
+---
+interface Props {
+  class?: string;
+  variant?: 'full' | 'icon';
+  color?: 'green' | 'white' | 'black';
+}
+
+const { class: className = '', variant = 'full', color = 'green' } = Astro.props;
+
+const colorClass = {
+  green: 'text-dp-green',
+  white: 'text-white',
+  black: 'text-neutral-900',
+}[color];
+---
+
+{variant === 'full' ? (
+  <svg class={`${className} ${colorClass}`} viewBox="0 0 227 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="32" fill="currentColor" font-family="system-ui, sans-serif" font-weight="600" font-size="32" letter-spacing="-0.02em">
+      DATAPATH
+    </text>
+  </svg>
+) : (
+  <svg class={`${className} ${colorClass}`} viewBox="0 0 77 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <text x="50%" y="60%" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-family="system-ui, sans-serif" font-weight="700" font-size="48">D</text>
+  </svg>
+)}

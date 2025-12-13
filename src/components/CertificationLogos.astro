@@ -1,0 +1,36 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Bringing proven expertise to every layer of your IT.' } = Astro.props;
+
+const certifications = [
+  { name: 'SOC 2', subtitle: 'Type 2 Certified', abbr: 'S2' },
+  { name: 'HIPAA', subtitle: 'Attested', abbr: 'HP' },
+  { name: 'Microsoft', subtitle: 'Gold Partner', abbr: 'MS' },
+  { name: 'Cisco', subtitle: 'CCNP', abbr: 'CC' },
+  { name: 'CISSP', subtitle: 'Certified', abbr: 'CI' },
+];
+---
+
+<section class="bg-white pt-12 pb-16">
+  <div class="container-custom">
+    <!-- Divider -->
+    <div class="border-t border-neutral-200 pt-20 mb-8"></div>
+
+    <p class="text-center label mb-12">{title}</p>
+
+    <div class="flex flex-wrap justify-center items-center gap-12 opacity-70">
+      {certifications.map((cert) => (
+        <div class="flex flex-col items-center group">
+          <div class="w-20 h-20 bg-neutral-100 rounded-xl flex items-center justify-center mb-3 group-hover:bg-neutral-200 transition-colors">
+            <span class="text-xl font-bold text-neutral-500">{cert.abbr}</span>
+          </div>
+          <span class="text-sm font-medium text-neutral-900">{cert.name}</span>
+          <span class="text-xs text-neutral-500">{cert.subtitle}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
